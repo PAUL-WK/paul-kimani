@@ -198,6 +198,26 @@
         display: block;
     }
 
+    .project-group-title {
+        font-size: 1.4rem;
+        margin: 10px 0 24px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #333;
+        color: #ddd;
+        letter-spacing: 0.5px;
+    }
+    .project-grid + .project-group-title { margin-top: 60px; }
+
+    .modal-image {
+        width: 100%;
+        max-height: 360px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        border-radius: 10px;
+        margin: 8px 0 20px;
+    }
+
     .project-content {
         padding: 20px;
     }
@@ -487,8 +507,8 @@
 <!-- Projects Section -->
 <section id="projects" class="projects">
     <h2 class="section-title">Projects</h2>
+    <h3 class="project-group-title">Featured Projects</h3>
     <div class="project-grid">
-
         <!-- LIMS -->
         <div class="project-card" onclick="openModal('modal-lims')">
             <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
@@ -662,22 +682,13 @@
                 <br><h3>Status:</h3><p>Prototype</p>
             </div>
         </div>
+    </div>
 
+    <h3 class="project-group-title">Other Projects</h3>
+    <div class="project-grid">
         <!-- Drought Monitoring -->
         <div class="project-card" onclick="openModal('modal1')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#1C1000"/>
-                <defs>
-                    <radialGradient id="d1" cx="38%" cy="48%" r="38%"><stop offset="0%" stop-color="#DC2626" stop-opacity="0.75"/><stop offset="100%" stop-color="#DC2626" stop-opacity="0"/></radialGradient>
-                    <radialGradient id="d2" cx="72%" cy="60%" r="32%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
-                </defs>
-                <ellipse cx="152" cy="96" rx="128" ry="78" fill="url(#d1)"/>
-                <ellipse cx="290" cy="116" rx="100" ry="68" fill="url(#d2)"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(255,200,0,0.6)" letter-spacing="0.4">DROUGHT MONITOR · GEE · EAST AFRICA</text>
-                <rect x="10" y="168" width="22" height="8" rx="1" fill="#DC2626" opacity="0.8"/><text x="36" y="175" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Severe</text>
-                <rect x="90" y="168" width="22" height="8" rx="1" fill="#F59E0B" opacity="0.7"/><text x="116" y="175" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Moderate</text>
-                <rect x="188" y="168" width="22" height="8" rx="1" fill="#D97706" opacity="0.5"/><text x="214" y="175" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Mild</text>
-            </svg>
+            <img src="images/drought-monitoring.jpg" alt="Drought Monitoring System screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Drought Monitoring System</h3>
                 <p>A system that couples Google Earth Engine and machine learning to integrate multiple drought factors into a combined drought index for drought monitoring.</p>
@@ -716,29 +727,7 @@
 
         <!-- Index Calculator -->
         <div class="project-card" onclick="openModal('modal2')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#111822"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.4)" letter-spacing="0.4">INDEX CALCULATOR · GEE · SENTINEL-2</text>
-                <rect x="10" y="30" width="180" height="160" rx="3" fill="#1a2535"/>
-                <text x="18" y="48" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.5)">Select Index:</text>
-                <rect x="18" y="52" width="164" height="18" rx="2" fill="#222d40"/>
-                <text x="24" y="64" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.7)">NDVI — Vegetation</text>
-                <rect x="18" y="74" width="164" height="14" rx="1" fill="#1d2a3a"/>
-                <text x="24" y="84" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.35)">EVI</text>
-                <rect x="18" y="92" width="164" height="14" rx="1" fill="#1d2a3a"/>
-                <text x="24" y="102" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.35)">SAVI</text>
-                <rect x="18" y="110" width="164" height="14" rx="1" fill="#1d2a3a"/>
-                <text x="24" y="120" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.35)">NDWI</text>
-                <rect x="18" y="168" width="164" height="16" rx="8" fill="rgba(255,255,255,0.8)"/>
-                <text x="80" y="180" font-family="monospace" font-size="6" fill="#000">COMPUTE</text>
-                <rect x="200" y="30" width="192" height="160" rx="3" fill="#1a2535"/>
-                <rect x="200" y="30" width="192" height="100" rx="3" fill="#0D1A28"/>
-                <ellipse cx="296" cy="80" rx="80" ry="45" fill="rgba(0,180,80,0.15)"/>
-                <ellipse cx="250" cy="90" rx="40" ry="25" fill="rgba(0,180,80,0.25)"/>
-                <text x="208" y="148" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Mean NDVI: 0.62</text>
-                <text x="208" y="162" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Max:  0.88 · Min: 0.21</text>
-                <text x="208" y="176" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Area: 1,240 ha</text>
-            </svg>
+            <img src="images/index-calculator.jpg" alt="Index Calculator screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Index Calculator</h3>
                 <p>This Earth Engine app computes vegetation and land indices from Sentinel-2 imagery based on user-selected parameters and area of interest, with dynamic map layers and interactive charts.</p>
@@ -748,25 +737,7 @@
 
         <!-- Vegetation Indices -->
         <div class="project-card" onclick="openModal('modal3')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#0a1a10"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(100,220,120,0.5)" letter-spacing="0.4">VEGETATION &amp; ENV INDICES · GEE</text>
-                <rect x="10" y="30" width="58" height="30" rx="2" fill="rgba(0,180,80,0.15)" stroke="rgba(0,180,80,0.3)" stroke-width="0.8"/>
-                <text x="18" y="44" font-family="monospace" font-size="5" fill="rgba(100,220,120,0.8)">NDVI</text>
-                <text x="18" y="54" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">0.62</text>
-                <rect x="76" y="30" width="58" height="30" rx="2" fill="rgba(0,120,220,0.12)" stroke="rgba(0,120,220,0.25)" stroke-width="0.8"/>
-                <text x="84" y="44" font-family="monospace" font-size="5" fill="rgba(100,180,255,0.8)">NDWI</text>
-                <text x="84" y="54" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">0.31</text>
-                <rect x="142" y="30" width="58" height="30" rx="2" fill="rgba(220,120,0,0.12)" stroke="rgba(220,120,0,0.25)" stroke-width="0.8"/>
-                <text x="150" y="44" font-family="monospace" font-size="5" fill="rgba(255,180,80,0.8)">LST</text>
-                <text x="150" y="54" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">28.4°C</text>
-                <rect x="208" y="30" width="58" height="30" rx="2" fill="rgba(180,0,220,0.1)" stroke="rgba(180,0,220,0.22)" stroke-width="0.8"/>
-                <text x="216" y="44" font-family="monospace" font-size="5" fill="rgba(200,100,255,0.8)">SPI</text>
-                <text x="216" y="54" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">-1.2</text>
-                <rect x="10" y="72" width="380" height="118" rx="2" fill="#0D1A10"/>
-                <path d="M10,160 Q80,120 150,138 Q220,155 290,118 Q340,95 390,110" stroke="rgba(0,180,80,0.5)" stroke-width="1.5" fill="none"/>
-                <path d="M10,175 Q80,165 150,170 Q220,175 290,160 Q340,152 390,158" stroke="rgba(0,120,220,0.4)" stroke-width="1.2" fill="none"/>
-            </svg>
+            <img src="images/vegetation-indices.jpg" alt="Vegetation & Environmental Indices app screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Vegetation &amp; Environmental Indices Application</h3>
                 <p>Application integrating vegetation, climatic, soil, and water indices to monitor environmental conditions using remote sensing.</p>
@@ -776,18 +747,7 @@
 
         <!-- Evapotranspiration -->
         <div class="project-card" onclick="openModal('modal4')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#0D1520"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(100,180,255,0.5)" letter-spacing="0.4">EVAPOTRANSPIRATION TOOL · GEE</text>
-                <rect x="10" y="28" width="380" height="162" rx="2" fill="#111e2e"/>
-                <text x="18" y="44" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">ANNUAL ET TREND · 2000–2024</text>
-                <polyline points="18,160 68,142 118,148 168,128 218,118 268,124 318,108 368,100" fill="none" stroke="rgba(100,180,255,0.6)" stroke-width="1.5"/>
-                <polyline points="18,170 68,162 118,165 168,155 218,148 268,152 318,142 368,136" fill="none" stroke="rgba(0,200,80,0.4)" stroke-width="1.2" stroke-dasharray="4,3"/>
-                <circle cx="368" cy="100" r="3.5" fill="#60A5FA" opacity="0.9"/>
-                <circle cx="368" cy="136" r="3" fill="rgba(0,200,80,0.7)"/>
-                <text x="18" y="185" font-family="monospace" font-size="5" fill="rgba(100,180,255,0.5)">── ET</text>
-                <text x="50" y="185" font-family="monospace" font-size="5" fill="rgba(0,200,80,0.4)">- - Precipitation</text>
-            </svg>
+            <img src="images/evapotranspiration-tool.jpg" alt="Evapotranspiration Trend Analysis Tool screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Evapotranspiration Trend Analysis Tool</h3>
                 <p>An interactive Google Earth Engine tool for monitoring global trends in evapotranspiration, precipitation, and productivity. Supports assessing water use sustainability in croplands.</p>
@@ -797,21 +757,7 @@
 
         <!-- Flood Monitor -->
         <div class="project-card" onclick="openModal('modal5')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#0A1628"/>
-                <defs>
-                    <radialGradient id="fl" cx="45%" cy="55%" r="40%"><stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.7"/><stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/></radialGradient>
-                </defs>
-                <ellipse cx="180" cy="120" rx="150" ry="70" fill="url(#fl)"/>
-                <path d="M20,100 Q80,88 140,95 Q200,102 260,90 Q320,78 390,85" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(100,160,255,0.5)" letter-spacing="0.4">FLOOD MONITOR · SENTINEL-1 SAR · GEE</text>
-                <rect x="260" y="30" width="130" height="80" rx="2" fill="rgba(0,0,0,0.6)" stroke="rgba(255,255,255,0.1)" stroke-width="0.7"/>
-                <text x="268" y="46" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.5)">Flood Date: 2024-11-01</text>
-                <text x="268" y="58" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">AOI: Drawn polygon</text>
-                <text x="268" y="70" font-family="monospace" font-size="5.5" fill="rgba(100,160,255,0.7)">Flooded: 2,418 ha</text>
-                <text x="268" y="82" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">Pre/Post SAR diff</text>
-                <text x="268" y="100" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">■ Flooded ■ Dry</text>
-            </svg>
+            <img src="images/flood-monitoring.jpg" alt="Flood Monitoring Tool screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Flood Monitoring Tool</h3>
                 <p>Uses Google Earth Engine to analyze Sentinel-1 radar data before and after a user-defined flood date. Detects flooded areas within a drawn AOI and visualizes precipitation trends.</p>
@@ -821,17 +767,7 @@
 
         <!-- Glacier Monitor -->
         <div class="project-card" onclick="openModal('modal6')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#0D1828"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(180,220,255,0.5)" letter-spacing="0.4">GLACIER MONITOR · NDGI · GEE</text>
-                <rect x="10" y="30" width="185" height="162" rx="2" fill="#111e2e"/>
-                <text x="18" y="46" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">1990</text>
-                <ellipse cx="102" cy="130" rx="75" ry="50" fill="rgba(200,230,255,0.25)" stroke="rgba(200,230,255,0.4)" stroke-width="1"/>
-                <rect x="202" y="30" width="188" height="162" rx="2" fill="#111e2e"/>
-                <text x="210" y="46" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">2024</text>
-                <ellipse cx="296" cy="140" rx="45" ry="30" fill="rgba(200,230,255,0.18)" stroke="rgba(200,230,255,0.3)" stroke-width="1"/>
-                <text x="10" y="195" font-family="monospace" font-size="5.5" fill="rgba(180,220,255,0.4)">Retreat: −40% area since 1990 (NDGI analysis)</text>
-            </svg>
+            <img src="images/glacier-monitor.jpg" alt="Glacier Monitor screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Glacier Monitor</h3>
                 <p>Web app showing glacier retreat over time using satellite images. Compares past and recent imagery with NDGI and creates time-lapse GIFs to highlight changes.</p>
@@ -839,7 +775,9 @@
             </div>
         </div>
 
+    
     </div>
+
 </section>
 
 <!-- Recognition Section -->
@@ -967,6 +905,7 @@
 <div id="modal1" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal1')">&times;</span>
+        <img src="images/drought-monitoring.jpg" alt="Drought Monitoring System screenshot" class="modal-image" loading="lazy">
         <h3>Drought Monitoring System</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed</p><br>
         <p>A system that couples Google Earth Engine and machine learning to integrate multiple drought factors — Standardised Precipitation Index, NDVI anomalies, and land surface temperature — into a combined drought index for drought monitoring across East Africa.</p>
@@ -976,6 +915,7 @@
 <div id="modal2" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal2')">&times;</span>
+        <img src="images/index-calculator.jpg" alt="Index Calculator screenshot" class="modal-image" loading="lazy">
         <h3>Index Calculator</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Ongoing</p><br>
         <p>This Earth Engine app computes vegetation and land indices from Sentinel-2 imagery based on user-selected parameters and area of interest. It processes satellite data on the fly, applies index-specific formulas, and displays results as dynamic map layers and interactive charts.</p>
@@ -985,6 +925,7 @@
 <div id="modal3" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal3')">&times;</span>
+        <img src="images/vegetation-indices.jpg" alt="Vegetation & Environmental Indices app screenshot" class="modal-image" loading="lazy">
         <h3>Vegetation &amp; Environmental Indices Application</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Ongoing</p><br>
         <p>Application integrating vegetation, climatic, soil, and water indices to monitor environmental conditions using remote sensing.</p>
@@ -994,6 +935,7 @@
 <div id="modal4" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal4')">&times;</span>
+        <img src="images/evapotranspiration-tool.jpg" alt="Evapotranspiration Trend Analysis Tool screenshot" class="modal-image" loading="lazy">
         <h3>Evapotranspiration Trend Analysis Tool</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed, December 2024</p><br>
         <p>The ETM App is an interactive Google Earth Engine tool for monitoring global trends in evapotranspiration, precipitation, and productivity. It visualizes annual and monthly data, supports map-based exploration, and aids in assessing water use sustainability in croplands.</p>
@@ -1003,6 +945,7 @@
 <div id="modal5" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal5')">&times;</span>
+        <img src="images/flood-monitoring.jpg" alt="Flood Monitoring Tool screenshot" class="modal-image" loading="lazy">
         <h3>Flood Monitoring Tool</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed, November 2024</p><br>
         <p>The Flood Monitoring Tool uses Google Earth Engine to analyze Sentinel-1 radar data before and after a user-defined flood date. It detects flooded areas within a drawn AOI, calculates the inundated area, and visualizes precipitation trends on an interactive map.</p>
@@ -1012,6 +955,7 @@
 <div id="modal6" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal6')">&times;</span>
+        <img src="images/glacier-monitor.jpg" alt="Glacier Monitor screenshot" class="modal-image" loading="lazy">
         <h3>Glacier Monitor</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed, November 2024</p><br>
         <p>Glacier Monitor is a web app that shows glacier retreat over time using satellite images. It compares past and recent imagery with a visual index (NDGI) and creates time-lapse GIFs to highlight changes.</p>
