@@ -1,0 +1,970 @@
+<title>Paul Kimani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap">
+
+<style>
+/* Dark-first, single theme — deliberate commitment to black */
+:root {
+  --bg:       #080808;
+  --bg2:      #111111;
+  --bg3:      #181818;
+  --fg:       #F0EEE9;
+  --fg2:      #888580;
+  --fg3:      #444240;
+  --accent:   #52B788;
+  --accent2:  #74C69D;
+  --alight:   rgba(82,183,136,0.12);
+  --border:   rgba(255,255,255,0.07);
+  --sans:     'Sora', system-ui, sans-serif;
+  --mono:     'DM Mono', monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-left:  max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left:  0; right: 0;
+  z-index: 200;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem max(24px, env(safe-area-inset-left, 16px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: rgba(8,8,8,0.92);
+  z-index: 201;
+}
+.nav-logo {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+@media (max-width: 540px) { .nav-links { gap: 1rem; } }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
+  padding-bottom: 80px;
+  position: relative;
+  overflow: hidden;
+}
+/* animated grid bg */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(82,183,136,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82,183,136,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+.hero-eye {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+.hero-eye::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+h1.name {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.6rem;
+  text-wrap: balance;
+}
+.typing-wrap {
+  height: 2.2rem;
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+}
+.typing-text {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--fg2);
+  font-family: var(--mono);
+  display: inline-block;
+}
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.hero-desc {
+  font-size: 1rem;
+  color: var(--fg2);
+  max-width: 520px;
+  margin-bottom: 2.4rem;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--accent);
+  color: #000;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.75rem 1.4rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border: 1px solid var(--border);
+  color: var(--fg2);
+  font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.75rem 1.4rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── SECTION SHELL ── */
+section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 5rem;
+  border-top: 1px solid var(--border);
+}
+.sec-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 2.6rem;
+}
+.sec-label::before { content:""; width:20px; height:1px; background:var(--accent); }
+h2.sh { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 1rem; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+@media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+.about-text p { color: var(--fg2); font-size: 0.95rem; margin-bottom: 1rem; }
+.edu-block { margin-top: 1.4rem; padding: 1rem 1.2rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; }
+.edu-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.edu-title { font-size: 0.9rem; font-weight: 600; }
+.edu-org { font-size: 0.8rem; color: var(--fg2); }
+.skills-side { display: flex; flex-direction: column; gap: 1rem; }
+.skill-row { }
+.skill-row-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3); margin-bottom: 0.4rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.stag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--fg2);
+}
+
+/* ── PROJECTS ── */
+.proj-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.proj-card:hover { border-color: rgba(82,183,136,0.4); }
+.proj-vis {
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg3);
+}
+.proj-vis svg { width: 100%; height: 100%; display: block; }
+.proj-body { padding: 1.3rem; }
+.proj-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.proj-type { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg2); }
+.proj-status {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0.15rem 0.5rem; border-radius: 2px;
+  background: var(--alight); color: var(--accent);
+}
+.proj-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.proj-card p { font-size: 0.85rem; color: var(--fg2); line-height: 1.6; }
+.proj-link {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-family: var(--mono); font-size: 0.72rem;
+  color: var(--accent); text-decoration: none; margin-top: 0.8rem;
+  letter-spacing: 0.03em;
+}
+.proj-link:hover { text-decoration: underline; }
+.proj-link svg { width:11px; height:11px; }
+
+/* two-col grid */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+@media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+/* modal */
+.modal {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.85);
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+.modal.open { display: flex; }
+.modal-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 100%; max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; color: var(--fg2);
+  font-size: 1.4rem; cursor: pointer; line-height: 1;
+}
+.modal-close:hover { color: var(--fg); }
+.modal-box h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.6rem; }
+.modal-box p { font-size: 0.9rem; color: var(--fg2); margin-bottom: 0.8rem; }
+.modal-vis { width:100%; height:180px; border-radius:5px; overflow:hidden; margin-bottom:1.2rem; background: var(--bg3); }
+.modal-vis svg { width:100%; height:100%; display:block; }
+
+/* GEE mini grid */
+.gee-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 0.6rem; }
+.gee-pill {
+  font-size: 0.8rem;
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--fg2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.gee-pill:hover { border-color: var(--accent); color: var(--fg); }
+.gee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* recognition */
+.rec-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.rec-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1rem 1.2rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.rec-year { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); min-width: 32px; padding-top: 0.1rem; }
+.rec-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.15rem; }
+.rec-org { font-size: 0.8rem; color: var(--fg2); }
+
+/* contact */
+.contact-links { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.clink {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--fg2); text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.clink:hover { border-color: var(--accent); color: var(--accent); }
+
+/* footer */
+footer {
+  max-width: 760px; margin: 0 auto;
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.7rem; color: var(--fg3);
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">Paul<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#recognition">Recognition</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero" style="border:none;max-width:none;padding-left:max(24px,env(safe-area-inset-left,16px));padding-right:max(24px,env(safe-area-inset-right,16px));">
+  <div class="hero-inner">
+    <div class="hero-eye">Nairobi, Kenya · Geospatial &amp; Conservation Technology</div>
+    <h1 class="name">Paul Kimani</h1>
+    <div class="typing-wrap">
+      <span class="typing-text" id="typing-text"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">Turning location data into tools that protect wildlife, manage land, and monitor ecosystems — from elephant movement prediction to marine spatial planning.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#work">View Work</a>
+      <a class="btn-ghost" href="https://drive.google.com/file/d/1h18HatLvk7QwvQQi2J4ynmZ5jw9KB2qZ/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="sh">GIS developer &amp; conservation technologist.</h2>
+      <p>I build geospatial platforms for conservation organisations, government agencies, and research institutions. My work spans land information systems, wildlife movement modelling, marine spatial planning, and Earth observation analysis.</p>
+      <p>I presented at the WWF/CESA Human-Wildlife Conflict Workshop in Isiolo (2026) and the World Bank GIS Forum (2026), and placed 2nd in the Esri East Africa Young Scholars Program.</p>
+      <div class="edu-block">
+        <div class="edu-label">Education</div>
+        <div class="edu-title">BSc Geospatial Information Science &amp; Remote Sensing</div>
+        <div class="edu-org">Dedan Kimathi University of Technology · 2021–2025</div>
+      </div>
+    </div>
+    <div class="skills-side">
+      <div class="skill-row">
+        <div class="skill-row-label">Platforms</div>
+        <div class="skill-tags">
+          <span class="stag">Google Earth Engine</span>
+          <span class="stag">ArcGIS Pro / Online</span>
+          <span class="stag">QGIS</span>
+          <span class="stag">EarthRanger</span>
+          <span class="stag">Ecoscope</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Development</div>
+        <div class="skill-tags">
+          <span class="stag">Python</span>
+          <span class="stag">R</span>
+          <span class="stag">JavaScript</span>
+          <span class="stag">PostGIS</span>
+          <span class="stag">Flask</span>
+          <span class="stag">Streamlit</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Analysis</div>
+        <div class="skill-tags">
+          <span class="stag">Step-Selection Functions</span>
+          <span class="stag">Remote Sensing</span>
+          <span class="stag">Spatial Statistics</span>
+          <span class="stag">XGBoost / ML</span>
+          <span class="stag">Circuitscape</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Domains</div>
+        <div class="skill-tags">
+          <span class="stag">Conservation Tech</span>
+          <span class="stag">Land Information</span>
+          <span class="stag">Water Quality</span>
+          <span class="stag">Marine Spatial Planning</span>
+          <span class="stag">Rangeland Monitoring</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="sec-label">Featured Work</div>
+
+  <!-- LIMS -->
+  <div class="proj-card" onclick="openM('m-lims')">
+    <div class="proj-vis">
+      <svg viewBox="0 0 700 190" preserveAspectRatio="xMidYMid slice">
+        <rect width="700" height="190" fill="#0D1520"/>
+        <rect width="160" height="190" fill="#080E18"/>
+        <!-- sidebar items -->
+        <rect x="12" y="16" width="136" height="8" rx="2" fill="rgba(82,183,136,0.15)"/>
+        <text x="20" y="23" font-family="monospace" font-size="6" fill="#52B788" letter-spacing="0.5">DASHBOARD</text>
+        <rect x="12" y="30" width="136" height="7" rx="2" fill="rgba(255,255,255,0.03)"/>
+        <text x="20" y="36" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)">PARCELS</text>
+        <rect x="12" y="41" width="136" height="7" rx="2" fill="rgba(255,255,255,0.03)"/>
+        <text x="20" y="47" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)">CLIENTS</text>
+        <rect x="12" y="52" width="136" height="7" rx="2" fill="rgba(255,255,255,0.03)"/>
+        <text x="20" y="58" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)">TITLE DEEDS</text>
+        <rect x="12" y="63" width="136" height="7" rx="2" fill="rgba(255,255,255,0.03)"/>
+        <text x="20" y="69" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)">MAP VIEW</text>
+        <rect x="12" y="74" width="136" height="7" rx="2" fill="rgba(255,255,255,0.03)"/>
+        <text x="20" y="80" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)">REPORTS</text>
+        <!-- stat tiles -->
+        <rect x="172" y="12" width="90" height="48" rx="3" fill="rgba(82,183,136,0.1)" stroke="rgba(82,183,136,0.2)" stroke-width="0.6"/>
+        <text x="180" y="27" font-family="monospace" font-size="16" font-weight="600" fill="#52B788">2,847</text>
+        <text x="180" y="38" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">PARCELS REGISTERED</text>
+        <rect x="270" y="12" width="90" height="48" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+        <text x="278" y="27" font-family="monospace" font-size="16" font-weight="600" fill="rgba(255,255,255,0.7)">614</text>
+        <text x="278" y="38" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">CLIENTS</text>
+        <rect x="368" y="12" width="90" height="48" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+        <text x="376" y="27" font-family="monospace" font-size="16" font-weight="600" fill="rgba(255,255,255,0.7)">98%</text>
+        <text x="376" y="38" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">UPTIME</text>
+        <!-- table -->
+        <rect x="172" y="68" width="510" height="10" rx="1" fill="rgba(82,183,136,0.08)"/>
+        <text x="178" y="76" font-family="monospace" font-size="5.5" fill="rgba(82,183,136,0.6)" letter-spacing="0.4">PARCEL ID   OWNER             AREA (HA)   STATUS      REGISTERED</text>
+        <rect x="172" y="82" width="510" height="9" rx="1" fill="rgba(255,255,255,0.02)"/>
+        <text x="178" y="89" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">NRB-001-A   James Mwangi      0.12        Registered  12 Jan 2025</text>
+        <rect x="172" y="94" width="510" height="9" rx="1"/>
+        <text x="178" y="101" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">NRB-002-B   Wanjiru Holdings  0.45        Pending     14 Jan 2025</text>
+        <rect x="172" y="106" width="510" height="9" rx="1" fill="rgba(255,255,255,0.02)"/>
+        <text x="178" y="113" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">NRB-003-C   Ochieng &amp; Sons    1.20        Registered  15 Jan 2025</text>
+        <rect x="172" y="118" width="510" height="9" rx="1"/>
+        <text x="178" y="125" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">NRB-004-D   Fatuma Abdi       0.08        Registered  16 Jan 2025</text>
+        <rect x="172" y="130" width="510" height="9" rx="1" fill="rgba(255,255,255,0.02)"/>
+        <text x="178" y="137" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.4)">NRK-005-E   Kipchoge Estate   3.40        Disputed    17 Jan 2025</text>
+        <!-- map mini -->
+        <rect x="172" y="148" width="510" height="34" rx="2" fill="#0D1A28"/>
+        <path d="M172,165 Q230,155 290,162 Q350,170 410,158 Q470,146 530,154 Q580,160 682,155" stroke="rgba(82,183,136,0.3)" stroke-width="1" fill="none"/>
+        <circle cx="250" cy="159" r="3" fill="#52B788" opacity="0.8"/>
+        <circle cx="380" cy="161" r="3" fill="#52B788" opacity="0.7"/>
+        <circle cx="510" cy="155" r="3" fill="#52B788" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-meta">
+        <span class="proj-type">Web Platform · Ramani Geosystems</span>
+        <span class="proj-status">Live</span>
+      </div>
+      <h3>Land Information Management System (LIMS)</h3>
+      <p>Full-stack land records platform managing parcel registration, ownership records, title deeds, and spatial queries for county and surveying operations. Integrates map-based search with structured database workflows.</p>
+      <a class="proj-link" href="https://lims.ramani.co.ke" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+        lims.ramani.co.ke
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- HEC PREDICT -->
+  <div class="proj-card" style="border-color:rgba(82,183,136,0.25)" onclick="openM('m-hec')">
+    <div class="proj-vis">
+      <svg viewBox="0 0 700 190" preserveAspectRatio="xMidYMid slice">
+        <rect width="700" height="190" fill="#060F0A"/>
+        <defs>
+          <radialGradient id="r1" cx="30%" cy="45%" r="30%"><stop offset="0%" stop-color="#DC2626" stop-opacity="0.65"/><stop offset="100%" stop-color="#DC2626" stop-opacity="0"/></radialGradient>
+          <radialGradient id="r2" cx="65%" cy="55%" r="25%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.5"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+          <radialGradient id="r3" cx="80%" cy="30%" r="20%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="210" cy="85" rx="150" ry="90" fill="url(#r1)"/>
+        <ellipse cx="455" cy="105" rx="110" ry="70" fill="url(#r2)"/>
+        <ellipse cx="560" cy="58" rx="80" ry="55" fill="url(#r3)"/>
+        <!-- corridors -->
+        <path d="M0,160 Q120,130 250,110 Q380,90 500,75 Q600,65 700,50" stroke="#52B788" stroke-width="2" fill="none" stroke-dasharray="8,5" opacity="0.5"/>
+        <path d="M0,120 Q150,140 300,155 Q450,170 600,150 Q660,142 700,138" stroke="#74C69D" stroke-width="1.2" fill="none" stroke-dasharray="5,7" opacity="0.3"/>
+        <!-- tracks -->
+        <circle cx="160" cy="88" r="4" fill="#FFB347" opacity="0.9"/>
+        <circle cx="195" cy="80" r="4" fill="#FFB347" opacity="0.9"/>
+        <circle cx="228" cy="75" r="4" fill="#FF6B35" opacity="0.9"/>
+        <circle cx="258" cy="70" r="4" fill="#FF6B35" opacity="0.9"/>
+        <!-- alert -->
+        <polygon points="258,48 251,63 265,63" fill="#FF6B35" opacity="0.9"/>
+        <circle cx="258" cy="68" r="12" fill="none" stroke="#FF6B35" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.6"/>
+        <!-- info panel -->
+        <rect x="440" y="10" width="250" height="100" rx="3" fill="rgba(6,15,10,0.92)" stroke="rgba(82,183,136,0.25)" stroke-width="0.8"/>
+        <text x="452" y="26" font-family="monospace" font-size="6.5" fill="#52B788" letter-spacing="0.6">HEC-PREDICT · RISK OUTPUT</text>
+        <text x="452" y="40" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.4)">Landscape: Laikipia–Isiolo Corridor</text>
+        <text x="452" y="52" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.4)">Model: SSF + XGBoost ensemble</text>
+        <text x="452" y="64" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.4)">Collars: 61 GPS-tagged elephants</text>
+        <rect x="452" y="72" width="28" height="8" rx="1" fill="#FF6B35" opacity="0.75"/>
+        <text x="484" y="79" font-family="monospace" font-size="6" fill="rgba(255,165,0,0.8)">HIGH CONFLICT RISK</text>
+        <rect x="452" y="84" width="28" height="8" rx="1" fill="#F59E0B" opacity="0.55"/>
+        <text x="484" y="91" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.4)">MEDIUM RISK</text>
+        <rect x="452" y="96" width="28" height="8" rx="1" fill="#52B788" opacity="0.45"/>
+        <text x="484" y="103" font-family="monospace" font-size="6" fill="rgba(255,255,255,0.4)">LOW RISK</text>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-meta">
+        <span class="proj-type">Independent Research · Conservation Technology</span>
+        <span class="proj-status" style="background:rgba(82,183,136,0.1);color:#74C69D;">In Development</span>
+      </div>
+      <h3>HEC-Predict — Human-Elephant Conflict Prediction Platform</h3>
+      <p>Three-layer analytical platform: Step-Selection Function movement sensitivity on GPS collar data → XGBoost conflict risk mapping published to EarthRanger → EcoGraph/Circuitscape corridor connectivity under climate scenarios (SSP2-4.5 &amp; SSP5-8.5, 2030–2050). Presented at the CESA/WWF HWC Workshop, Isiolo (October 2026).</p>
+    </div>
+  </div>
+
+  <!-- Two-col: BGCI + MSP -->
+  <div class="two-col">
+    <div class="proj-card" onclick="openM('m-bgci')">
+      <div class="proj-vis" style="height:160px;">
+        <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="160" fill="#0D1B2E"/>
+          <ellipse cx="160" cy="90" rx="130" ry="65" fill="#0F2440" opacity="0.7"/>
+          <ellipse cx="100" cy="100" rx="65" ry="38" fill="#112952" opacity="0.5"/>
+          <!-- species points -->
+          <circle cx="95" cy="85" r="5" fill="#52B788" opacity="0.9"/>
+          <circle cx="95" cy="85" r="11" fill="none" stroke="#52B788" stroke-width="1" opacity="0.35"/>
+          <circle cx="155" cy="70" r="4" fill="#74C69D" opacity="0.8"/>
+          <circle cx="210" cy="80" r="5" fill="#52B788" opacity="0.85"/>
+          <circle cx="210" cy="80" r="11" fill="none" stroke="#52B788" stroke-width="1" opacity="0.3"/>
+          <circle cx="135" cy="110" r="3.5" fill="#52B788" opacity="0.7"/>
+          <circle cx="265" cy="95" r="4" fill="#74C69D" opacity="0.75"/>
+          <!-- hover card -->
+          <rect x="168" y="38" width="140" height="58" rx="2" fill="rgba(0,0,0,0.8)" stroke="rgba(82,183,136,0.3)" stroke-width="0.7"/>
+          <text x="176" y="52" font-family="monospace" font-size="6" fill="#52B788" letter-spacing="0.5">SPECIES RECORD</text>
+          <text x="176" y="64" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.65)">Acacia xanthophloea</text>
+          <text x="176" y="74" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.35)">-1.283 · 36.817</text>
+          <text x="176" y="84" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.35)">Threat: LC · Count: 42</text>
+          <text x="8" y="18" font-family="monospace" font-size="6" fill="#52B788" letter-spacing="0.5">BGCI · SPECIES MAP</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-type">Web GIS · BGCI / Ramani</span><span class="proj-status">Live</span></div>
+        <h3>BGCI Species Map Viewer</h3>
+        <p>Interactive plant species occurrence viewer for Botanic Gardens Conservation International — distributions, threat statuses, and collection records across East Africa.</p>
+        <a class="proj-link" href="https://bgci.ramani.co.ke/" target="_blank" rel="noopener" onclick="event.stopPropagation()">bgci.ramani.co.ke <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+    <div class="proj-card" onclick="openM('m-msp')">
+      <div class="proj-vis" style="height:160px;">
+        <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="160" fill="#0A1E3A"/>
+          <ellipse cx="160" cy="95" rx="140" ry="65" fill="#0D2744" opacity="0.8"/>
+          <ellipse cx="130" cy="105" rx="80" ry="38" fill="#0F3055" opacity="0.5"/>
+          <ellipse cx="160" cy="95" rx="100" ry="52" fill="none" stroke="rgba(82,183,136,0.35)" stroke-width="1" stroke-dasharray="5,4"/>
+          <ellipse cx="160" cy="95" rx="65" ry="34" fill="none" stroke="rgba(82,183,136,0.2)" stroke-width="0.8" stroke-dasharray="4,5"/>
+          <!-- coastline -->
+          <path d="M30,45 Q80,55 130,60 Q180,63 220,55 Q260,47 300,42" stroke="rgba(255,255,255,0.12)" stroke-width="1.8" fill="none"/>
+          <!-- zone labels -->
+          <text x="145" y="92" font-family="monospace" font-size="5.5" fill="rgba(82,183,136,0.6)" text-anchor="middle">TERRITORIAL SEA</text>
+          <text x="145" y="128" font-family="monospace" font-size="5" fill="rgba(82,183,136,0.35)" text-anchor="middle">EEZ BOUNDARY</text>
+          <circle cx="95" cy="80" r="3.5" fill="#52B788" opacity="0.9"/>
+          <circle cx="175" cy="72" r="3.5" fill="#74C69D" opacity="0.8"/>
+          <circle cx="240" cy="85" r="3" fill="#52B788" opacity="0.7"/>
+          <text x="8" y="18" font-family="monospace" font-size="6" fill="#52B788" letter-spacing="0.5">MSP ATLAS · KENYA</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-type">Web GIS · Nairobi Convention</span><span class="proj-status">Live</span></div>
+        <h3>MSP Atlas Kenya</h3>
+        <p>Marine Spatial Planning atlas for Kenya's coastal zone, built for the Nairobi Convention — maritime zones, ecological data, and planning designations along the Kenyan coast.</p>
+        <a class="proj-link" href="https://mspatlaskenya.nairobiconvention.org/" target="_blank" rel="noopener" onclick="event.stopPropagation()">mspatlaskenya.nairobiconvention.org <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-col: KeNAWRUA + ArcGIS -->
+  <div class="two-col" style="margin-top:1.2rem;">
+    <div class="proj-card" onclick="openM('m-ken')">
+      <div class="proj-vis" style="height:160px;">
+        <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="160" fill="#0C1A30"/>
+          <path d="M20,30 Q70,55 110,88 Q148,118 198,128 Q240,136 300,148" stroke="#3B82F6" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.65"/>
+          <path d="M20,30 Q70,55 110,88 Q148,118 198,128 Q240,136 300,148" stroke="#93C5FD" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+          <circle cx="68" cy="62" r="6" fill="#22C55E" opacity="0.9"/>
+          <circle cx="68" cy="62" r="13" fill="none" stroke="#22C55E" stroke-width="1" opacity="0.3"/>
+          <text x="78" y="56" font-family="monospace" font-size="6" fill="#22C55E">pH 7.2 · Good</text>
+          <circle cx="140" cy="104" r="6" fill="#EAB308" opacity="0.9"/>
+          <circle cx="140" cy="104" r="13" fill="none" stroke="#EAB308" stroke-width="1" opacity="0.3"/>
+          <text x="150" y="98" font-family="monospace" font-size="6" fill="#EAB308">Turbidity ↑</text>
+          <circle cx="216" cy="130" r="6" fill="#EF4444" opacity="0.9"/>
+          <circle cx="216" cy="130" r="13" fill="none" stroke="#EF4444" stroke-width="1" opacity="0.3"/>
+          <text x="226" y="124" font-family="monospace" font-size="6" fill="#EF4444">DO Low</text>
+          <text x="8" y="18" font-family="monospace" font-size="6" fill="#60A5FA" letter-spacing="0.4">KeNAWRUA · RIVER WQ</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-type">Independent · Water Quality</span><span class="proj-status">Prototype</span></div>
+        <h3>KeNAWRUA River Mapping</h3>
+        <p>River water-quality mapping prototype for Kenya's National Water Resources Users Association — pH, turbidity, and dissolved oxygen mapped along river reaches.</p>
+      </div>
+    </div>
+
+    <div class="proj-card" onclick="openM('m-arc')">
+      <div class="proj-vis" style="height:160px;">
+        <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="160" fill="#1A2130"/>
+          <rect x="8" y="8" width="142" height="68" rx="2" fill="#222D40" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+          <rect x="158" y="8" width="154" height="68" rx="2" fill="#222D40" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+          <rect x="8" y="84" width="304" height="68" rx="2" fill="#222D40" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/>
+          <text x="15" y="22" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">LAND COVER %</text>
+          <rect x="15" y="44" width="11" height="22" rx="1" fill="#52B788" opacity="0.9"/>
+          <rect x="30" y="36" width="11" height="30" rx="1" fill="#52B788" opacity="0.75"/>
+          <rect x="45" y="30" width="11" height="36" rx="1" fill="#74C69D" opacity="0.85"/>
+          <rect x="60" y="40" width="11" height="26" rx="1" fill="#52B788" opacity="0.65"/>
+          <rect x="75" y="26" width="11" height="40" rx="1" fill="#74C69D" opacity="0.9"/>
+          <rect x="90" y="42" width="11" height="24" rx="1" fill="#52B788" opacity="0.7"/>
+          <text x="165" y="22" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">DISTRIBUTION</text>
+          <circle cx="240" cy="44" r="22" fill="none" stroke="#243040" stroke-width="13"/>
+          <circle cx="240" cy="44" r="22" fill="none" stroke="#52B788" stroke-width="13" stroke-dasharray="69 70" stroke-dashoffset="17" opacity="0.9"/>
+          <circle cx="240" cy="44" r="22" fill="none" stroke="#74C69D" stroke-width="13" stroke-dasharray="22 70" stroke-dashoffset="-52" opacity="0.65"/>
+          <text x="15" y="97" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">SPATIAL VIEW</text>
+          <rect x="15" y="102" width="290" height="44" rx="2" fill="#141E2C"/>
+          <ellipse cx="100" cy="124" rx="40" ry="18" fill="#2D6A4F" opacity="0.45"/>
+          <ellipse cx="210" cy="120" rx="55" ry="20" fill="#2D6A4F" opacity="0.38"/>
+          <circle cx="92" cy="120" r="3.5" fill="#52B788"/>
+          <circle cx="195" cy="116" r="3.5" fill="#74C69D"/>
+          <circle cx="250" cy="128" r="3" fill="#52B788" opacity="0.75"/>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-type">ArcGIS Experience · Ramani</span><span class="proj-status">Live</span></div>
+        <h3>ArcGIS Experience Dashboard</h3>
+        <p>Multi-panel ArcGIS Experience Builder application for geospatial data exploration — spatial visualisations, attribute dashboards, and temporal analysis.</p>
+        <a class="proj-link" href="https://experience.arcgis.com/experience/7227b08439114891a3f52a5bfdcff77f" target="_blank" rel="noopener" onclick="event.stopPropagation()">View experience <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-col: Drought + Range Watch -->
+  <div class="two-col" style="margin-top:1.2rem;">
+    <div class="proj-card" onclick="openM('m-drought')">
+      <div class="proj-vis" style="height:160px;">
+        <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="160" fill="#1C1000"/>
+          <defs>
+            <radialGradient id="d1" cx="38%" cy="48%" r="38%"><stop offset="0%" stop-color="#DC2626" stop-opacity="0.7"/><stop offset="100%" stop-color="#DC2626" stop-opacity="0"/></radialGradient>
+            <radialGradient id="d2" cx="72%" cy="58%" r="30%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.6"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="122" cy="77" rx="100" ry="62" fill="url(#d1)"/>
+          <ellipse cx="230" cy="93" rx="80" ry="55" fill="url(#d2)"/>
+          <text x="8" y="18" font-family="monospace" font-size="6" fill="#F59E0B" letter-spacing="0.4">DROUGHT MONITOR · GEE</text>
+          <text x="8" y="150" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.4">SPI ANOMALY INDEX · EAST AFRICA</text>
+          <rect x="8" y="130" width="18" height="6" rx="1" fill="#DC2626" opacity="0.75"/><text x="30" y="136" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.4)">Severe</text>
+          <rect x="70" y="130" width="18" height="6" rx="1" fill="#F59E0B" opacity="0.65"/><text x="92" y="136" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.4)">Moderate</text>
+          <rect x="148" y="130" width="18" height="6" rx="1" fill="#D97706" opacity="0.5"/><text x="170" y="136" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.4)">Mild</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-type">Google Earth Engine · Climate</span><span class="proj-status">Completed</span></div>
+        <h3>Drought Monitoring System</h3>
+        <p>GEE application combining Standardised Precipitation Index, NDVI anomalies, and land surface temperature into a combined drought index for East Africa early warning.</p>
+      </div>
+    </div>
+
+    <div class="proj-card" onclick="openM('m-range')">
+      <div class="proj-vis" style="height:160px;">
+        <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="160" fill="#071209"/>
+          <defs>
+            <linearGradient id="ndvi" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7C3A00"/>
+              <stop offset="25%" stop-color="#D4A017"/>
+              <stop offset="55%" stop-color="#4CAF50"/>
+              <stop offset="100%" stop-color="#1B5E20"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="45" width="320" height="90" fill="url(#ndvi)" opacity="0.3"/>
+          <path d="M10,155 Q80,130 160,110 Q240,90 310,70" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none" stroke-dasharray="5,4"/>
+          <circle cx="100" cy="122" r="5" fill="#38BDF8" opacity="0.85"/>
+          <circle cx="100" cy="122" r="11" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.3"/>
+          <circle cx="210" cy="100" r="5" fill="#38BDF8" opacity="0.8"/>
+          <circle cx="210" cy="100" r="11" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.25"/>
+          <circle cx="155" cy="128" r="7" fill="#FFD700" opacity="0.55"/>
+          <circle cx="155" cy="128" r="15" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.25"/>
+          <text x="8" y="18" font-family="monospace" font-size="6" fill="#4CAF50" letter-spacing="0.4">RANGE WATCH · PASTORAL NDVI</text>
+          <text x="8" y="150" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.3)">Northern Kenya Rangelands</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta"><span class="proj-type">Google Earth Engine · Rangeland</span><span class="proj-status">Completed</span></div>
+        <h3>Range Watch</h3>
+        <p>Pastoral rangeland monitor tracking NDVI vegetation condition, pasture availability, and watering-point proximity across northern Kenya's communal rangelands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEE SECTION -->
+<section>
+  <div class="sec-label">Google Earth Engine Projects</div>
+  <div class="gee-grid">
+    <div class="gee-pill" onclick="openM('m-gee1')"><span class="gee-dot"></span>Index Calculator</div>
+    <div class="gee-pill" onclick="openM('m-gee2')"><span class="gee-dot"></span>Vegetation Indices App</div>
+    <div class="gee-pill" onclick="openM('m-gee3')"><span class="gee-dot"></span>Evapotranspiration Tool</div>
+    <div class="gee-pill" onclick="openM('m-gee4')"><span class="gee-dot"></span>Flood Monitoring Tool</div>
+    <div class="gee-pill" onclick="openM('m-gee5')"><span class="gee-dot"></span>Glacier Monitor</div>
+    <div class="gee-pill"><span class="gee-dot"></span>Phytoplankton Tracker</div>
+    <div class="gee-pill"><span class="gee-dot"></span>Soil Erosion Monitor</div>
+    <div class="gee-pill"><span class="gee-dot"></span>Air Quality Monitor</div>
+    <div class="gee-pill"><span class="gee-dot"></span>Crop Yield Estimation</div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section id="recognition">
+  <div class="sec-label">Recognition &amp; Appearances</div>
+  <div class="rec-list">
+    <div class="rec-item">
+      <div class="rec-year">2026</div>
+      <div>
+        <div class="rec-name">World Bank GIS Forum 2026</div>
+        <div class="rec-org">World Bank · October 2026</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-year">2026</div>
+      <div>
+        <div class="rec-name">CESA / WWF Human-Wildlife Conflict Workshop — Presenter</div>
+        <div class="rec-org">WWF-Kenya · Isiolo · October 2026 — presented HEC-Predict to KWS, Space for Giants, IUCN, Wyss Academy, NRT</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-year">2025</div>
+      <div>
+        <div class="rec-name">Esri Young Scholars Program — 2nd Place, East Africa</div>
+        <div class="rec-org">Esri East Africa · 2025</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-year">2025</div>
+      <div>
+        <div class="rec-name">Esri Eastern Africa Users Conference</div>
+        <div class="rec-org">Esri Eastern Africa · 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Contact</div>
+  <h2 class="sh">Let's work together.</h2>
+  <p style="color:var(--fg2);max-width:460px;font-size:0.95rem;">Open to conservation technology partnerships, research collaborations, and geospatial consulting engagements across East Africa and beyond.</p>
+  <div class="contact-links">
+    <a class="clink" href="mailto:paulwainais@gmail.com">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      paulwainais@gmail.com
+    </a>
+    <a class="clink" href="https://github.com/PAUL-WK" target="_blank" rel="noopener">
+      <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      PAUL-WK
+    </a>
+    <a class="clink" href="https://www.linkedin.com/in/paul-kimani-228a42275/" target="_blank" rel="noopener">
+      <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a class="clink" href="https://drive.google.com/file/d/1h18HatLvk7QwvQQi2J4ynmZ5jw9KB2qZ/view?usp=sharing" target="_blank" rel="noopener">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Download CV
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Paul Wainaina Kimani · Nairobi, Kenya</span>
+  <span>© 2026</span>
+</footer>
+
+<!-- MODALS -->
+<div id="m-lims" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-lims')" aria-label="Close">×</button>
+    <h3>Land Information Management System (LIMS)</h3>
+    <p><strong>Client:</strong> Ramani Geosystems &nbsp;·&nbsp; <strong>Status:</strong> Live production system</p>
+    <p>Full-stack land records management platform handling parcel registration, ownership records, title deed management, and spatial queries. Integrates an interactive map with structured database workflows for county land offices and surveying operations. Built with Python/Flask, PostGIS, and Leaflet.</p>
+    <a class="proj-link" href="https://lims.ramani.co.ke" target="_blank" rel="noopener">lims.ramani.co.ke <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="11" height="11"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  </div>
+</div>
+
+<div id="m-hec" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-hec')" aria-label="Close">×</button>
+    <h3>HEC-Predict — Human-Elephant Conflict Prediction Platform</h3>
+    <p><strong>Type:</strong> Independent Research &nbsp;·&nbsp; <strong>Status:</strong> In Development</p>
+    <p><strong>Layer 1 — Movement Sensitivity:</strong> Step-Selection Functions on GPS collar data to identify habitat and landscape drivers of elephant movement. Prototype built and tested on STE collar data from Samburu/Isiolo.</p>
+    <p><strong>Layer 2 — Conflict Risk Alerting:</strong> XGBoost ensemble combining movement predictions with incident data and landscape context to generate spatial risk scores, published as EarthRanger events for proactive ranger deployment.</p>
+    <p><strong>Layer 3 — Corridor Monitoring:</strong> EcoGraph operational connectivity analysis and Circuitscape resistance surface modelling under SSP2-4.5 and SSP5-8.5 climate scenarios (2030–2050).</p>
+    <p>Presented at the CESA/WWF Human-Wildlife Conflict Workshop, Isiolo (October 2026). Built with Ecoscope, Google Earth Engine, PostGIS, and Python.</p>
+  </div>
+</div>
+
+<div id="m-bgci" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-bgci')" aria-label="Close">×</button>
+    <h3>BGCI Species Map Viewer</h3>
+    <p><strong>Client:</strong> Botanic Gardens Conservation International / Ramani Geosystems &nbsp;·&nbsp; <strong>Status:</strong> Live</p>
+    <p>Interactive species occurrence map viewer enabling conservation researchers to explore plant species distributions, threat statuses, and collection records across East Africa. Features spatial filtering, occurrence clustering, and species detail cards linked to the BGCI GlobalTreeSearch database.</p>
+    <a class="proj-link" href="https://bgci.ramani.co.ke/" target="_blank" rel="noopener">bgci.ramani.co.ke <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="11" height="11"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  </div>
+</div>
+
+<div id="m-msp" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-msp')" aria-label="Close">×</button>
+    <h3>MSP Atlas Kenya</h3>
+    <p><strong>Client:</strong> Nairobi Convention &nbsp;·&nbsp; <strong>Status:</strong> Live</p>
+    <p>Marine Spatial Planning atlas for Kenya's coastal and marine environment. Visualises maritime zones, ecological data, fisheries areas, and planning designations along the Kenyan coast. Supports Kenya's obligations under the Nairobi Convention for the Protection, Management and Development of the Marine and Coastal Environment of the Eastern African Region.</p>
+    <a class="proj-link" href="https://mspatlaskenya.nairobiconvention.org/" target="_blank" rel="noopener">mspatlaskenya.nairobiconvention.org <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="11" height="11"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  </div>
+</div>
+
+<div id="m-ken" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-ken')" aria-label="Close">×</button>
+    <h3>KeNAWRUA River Water Quality Mapping</h3>
+    <p><strong>Type:</strong> Independent Research &nbsp;·&nbsp; <strong>Status:</strong> Prototype</p>
+    <p>River water-quality mapping prototype built independently for the Kenya National Water Resources Users Association. Integrates field sampling data with spatial analysis to map pH, turbidity, dissolved oxygen, and other parameters along river reaches — supporting catchment management and water governance decisions.</p>
+  </div>
+</div>
+
+<div id="m-arc" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-arc')" aria-label="Close">×</button>
+    <h3>ArcGIS Experience Dashboard</h3>
+    <p><strong>Platform:</strong> ArcGIS Experience Builder / Ramani Geosystems &nbsp;·&nbsp; <strong>Status:</strong> Live</p>
+    <p>Interactive multi-panel ArcGIS Experience Builder application for geospatial data exploration. Combines spatial visualisations, attribute dashboards, and temporal analysis in a configurable interface for field teams and analysts. Demonstrates integration of ArcGIS Online feature layers with custom dashboard widgets.</p>
+    <a class="proj-link" href="https://experience.arcgis.com/experience/7227b08439114891a3f52a5bfdcff77f" target="_blank" rel="noopener">View experience <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="11" height="11"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  </div>
+</div>
+
+<div id="m-drought" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-drought')" aria-label="Close">×</button>
+    <h3>Drought Monitoring System</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed</p>
+    <p>A Google Earth Engine application tracking drought conditions across East Africa using the Standardised Precipitation Index (SPI), NDVI anomalies, and land surface temperature. Integrates multiple drought factors into a combined drought index for monthly severity mapping, supporting early warning and pastoral risk management decisions.</p>
+  </div>
+</div>
+
+<div id="m-range" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-range')" aria-label="Close">×</button>
+    <h3>Range Watch — Pastoral Rangeland Monitor</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed</p>
+    <p>A rangeland monitoring platform for northern Kenya's pastoral landscapes, tracking NDVI vegetation condition, pasture availability, and watering-point proximity across communal rangelands. Designed to support community conservancy management and pastoralist decision-making during seasonal transitions and drought stress periods. Includes temporal trend analysis for long-term degradation monitoring.</p>
+  </div>
+</div>
+
+<div id="m-gee1" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-gee1')" aria-label="Close">×</button>
+    <h3>Index Calculator</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Ongoing</p>
+    <p>GEE application computing vegetation and land indices from Sentinel-2 imagery based on user-selected parameters and area of interest. Processes satellite data on the fly, applies index-specific formulas, and displays results as dynamic map layers and interactive charts.</p>
+  </div>
+</div>
+<div id="m-gee2" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-gee2')" aria-label="Close">×</button>
+    <h3>Vegetation &amp; Environmental Indices Application</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Ongoing</p>
+    <p>Application integrating vegetation, climatic, soil, and water indices to monitor environmental conditions using remote sensing data.</p>
+  </div>
+</div>
+<div id="m-gee3" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-gee3')" aria-label="Close">×</button>
+    <h3>Evapotranspiration Trend Analysis Tool</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed</p>
+    <p>Interactive GEE tool monitoring global trends in evapotranspiration, precipitation, and productivity. Visualises annual and monthly data, supports map-based exploration, and aids in assessing water use sustainability in croplands.</p>
+  </div>
+</div>
+<div id="m-gee4" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-gee4')" aria-label="Close">×</button>
+    <h3>Flood Monitoring Tool</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed, November 2024</p>
+    <p>Uses Sentinel-1 radar data to detect flooded areas before and after a user-defined flood date. Calculates inundated area within a drawn AOI and visualises precipitation trends on an interactive map.</p>
+  </div>
+</div>
+<div id="m-gee5" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('m-gee5')" aria-label="Close">×</button>
+    <h3>Glacier Monitor</h3>
+    <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Completed, November 2024</p>
+    <p>Web application showing glacier retreat over time using satellite images. Compares past and recent imagery with the Normalised Difference Glacier Index (NDGI) and generates time-lapse GIFs to highlight changes.</p>
+  </div>
+</div>
+
+<script>
+// Typing animation — keep from original
+const titles = ["A Geospatial Developer", "A Conservation Technologist", "A Remote Sensing Expert", "A GIS Platform Builder"];
+let ti = 0, ci = 0, del = false;
+const el = document.getElementById('typing-text');
+function type() {
+  const t = titles[ti];
+  el.textContent = del ? t.substring(0, ci - 1) : t.substring(0, ci + 1);
+  del ? ci-- : ci++;
+  if (!del && ci === t.length) { setTimeout(() => { del = true; type(); }, 1400); return; }
+  if (del && ci === 0) { del = false; ti = (ti + 1) % titles.length; setTimeout(type, 500); return; }
+  setTimeout(type, del ? 40 : 90);
+}
+type();
+
+// Modal open/close
+function openM(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.add('open');
+}
+function closeM(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+}
+document.addEventListener('click', e => {
+  document.querySelectorAll('.modal.open').forEach(m => {
+    if (e.target === m) m.classList.remove('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+});
+</script>
