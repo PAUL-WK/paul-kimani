@@ -594,6 +594,35 @@
             </div>
         </div>
 
+        <!-- Range Watch -->
+        <div class="project-card" onclick="openModal('modal-range')">
+            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="200" fill="#071209"/>
+                <defs>
+                    <linearGradient id="ndvi" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#7C3A00"/>
+                        <stop offset="25%" stop-color="#D4A017"/>
+                        <stop offset="55%" stop-color="#4CAF50"/>
+                        <stop offset="100%" stop-color="#1B5E20"/>
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="55" width="400" height="110" fill="url(#ndvi)" opacity="0.3"/>
+                <path d="M10,185 Q100,160 200,138 Q300,116 390,90" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none" stroke-dasharray="5,4"/>
+                <circle cx="125" cy="152" r="6" fill="#38BDF8" opacity="0.85"/>
+                <circle cx="125" cy="152" r="14" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.3"/>
+                <circle cx="262" cy="125" r="6" fill="#38BDF8" opacity="0.8"/>
+                <circle cx="262" cy="125" r="14" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.25"/>
+                <circle cx="192" cy="158" r="8" fill="#FFD700" opacity="0.5"/>
+                <circle cx="192" cy="158" r="18" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.22"/>
+                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(100,200,100,0.6)" letter-spacing="0.4">RANGE WATCH · PASTORAL NDVI · N. KENYA</text>
+            </svg>
+            <div class="project-content">
+                <h3>Range Watch</h3>
+                <p>Pastoral rangeland monitor tracking NDVI vegetation condition, pasture availability, and watering-point proximity across northern Kenya's communal rangelands.</p>
+                <br><h3>Status:</h3><p>Ongoing</p>
+            </div>
+        </div>
+
         <!-- Index Calculator -->
         <div class="project-card" onclick="openModal('modal2')">
             <img src="images/index-calculator.jpg" alt="Index Calculator screenshot" class="project-image" loading="lazy">
@@ -663,8 +692,8 @@
         <div class="rec-item">
             <div class="rec-year">2026</div>
             <div>
-                <div class="rec-name">CESA / WWF Human-Wildlife Conflict Workshop — Presenter</div>
-                <div class="rec-org">WWF-Kenya · Isiolo · October 2026 — presented HEC-Predict to KWS, Space for Giants, IUCN, Wyss Academy, NRT</div>
+                <div class="rec-name">CESA Review and Validation Workshop — Participant</div>
+                <div class="rec-org">WWF-Kenya / WRTI · Isiolo · October 2026</div>
             </div>
         </div>
         <div class="rec-item">
@@ -762,6 +791,15 @@
         <h3>KeNAWRUA River Water Quality Mapping</h3>
         <p><strong>Status:</strong> Prototype</p><br>
         <p>River water-quality mapping prototype for Kenya's National Water Resources Users Association. Maps pH, turbidity, dissolved oxygen, and other parameters along river reaches — supporting catchment management and water governance decisions.</p>
+    </div>
+</div>
+
+<div id="modal-range" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal-range')">&times;</span>
+        <h3>Range Watch — Pastoral Rangeland Monitor</h3>
+        <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Ongoing</p><br>
+        <p>Rangeland monitoring platform for northern Kenya's pastoral landscapes, tracking NDVI vegetation condition, pasture availability, and watering-point proximity across communal rangelands. Supports community conservancy management and pastoralist decision-making during seasonal transitions and drought stress periods.</p>
     </div>
 </div>
 
