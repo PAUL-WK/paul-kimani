@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paul Kimani | Geospatial Expert & Developer</title>
+    <link rel="icon" type="image/png" href="images/profile-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <style>
     * {
@@ -32,6 +33,10 @@
         align-items: center;
         z-index: 1000;
     }
+
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid #333; }
+    .about-photo { width: 100%; height: 100%; max-height: 460px; object-fit: cover; object-position: center 20%; display: block; }
 
     .logo-text {
         font-size: 22px;
@@ -420,7 +425,7 @@
 
 <!-- Navigation -->
 <nav class="navbar">
-    <div class="logo-text">Paul Kimani</div>
+    <div class="logo"><img src="images/profile.jpg" alt="Paul Kimani" class="logo-img"><span class="logo-text">Paul Kimani</span></div>
     <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -446,27 +451,7 @@
 <!-- About Section -->
 <section id="about" class="about">
     <div class="about-image-wrap">
-        <!-- Profile illustration -->
-        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="320" fill="#111"/>
-            <!-- Map background grid -->
-            <line x1="0" y1="80" x2="400" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <line x1="0" y1="160" x2="400" y2="160" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <line x1="0" y1="240" x2="400" y2="240" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <line x1="80" y1="0" x2="80" y2="320" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <line x1="160" y1="0" x2="160" y2="320" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <line x1="240" y1="0" x2="240" y2="320" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <line x1="320" y1="0" x2="320" y2="320" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <!-- Kenya outline simplified -->
-            <path d="M120,60 Q180,40 240,70 Q290,90 310,140 Q320,190 300,240 Q270,280 220,290 Q170,295 140,260 Q110,230 100,180 Q85,130 120,60Z" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
-            <!-- Location pins -->
-            <circle cx="195" cy="145" r="6" fill="rgba(255,255,255,0.8)"/>
-            <circle cx="195" cy="145" r="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-            <circle cx="230" cy="180" r="5" fill="rgba(255,255,255,0.5)"/>
-            <circle cx="160" cy="120" r="4" fill="rgba(255,255,255,0.4)"/>
-            <!-- Label -->
-            <text x="200" y="310" font-family="'Times New Roman', serif" font-size="13" fill="rgba(255,255,255,0.3)" text-anchor="middle" letter-spacing="2">NAIROBI · KENYA</text>
-        </svg>
+        <img src="images/profile.jpg" alt="Paul Kimani" class="about-photo">
     </div>
     <div class="about-content">
         <h2 class="section-title">About Me</h2>
