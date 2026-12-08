@@ -511,32 +511,7 @@
     <div class="project-grid">
         <!-- LIMS -->
         <div class="project-card" onclick="openModal('modal-lims')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#0D1520"/>
-                <rect width="110" height="200" fill="#080E18"/>
-                <rect x="8" y="14" width="94" height="7" rx="2" fill="rgba(255,255,255,0.12)"/>
-                <text x="14" y="20" font-family="monospace" font-size="5.5" fill="rgba(255,255,255,0.7)" letter-spacing="0.5">DASHBOARD</text>
-                <text x="14" y="34" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">PARCELS</text>
-                <text x="14" y="46" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">CLIENTS</text>
-                <text x="14" y="58" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">TITLE DEEDS</text>
-                <text x="14" y="70" font-family="monospace" font-size="5" fill="rgba(255,255,255,0.3)">MAP VIEW</text>
-                <rect x="118" y="10" width="80" height="42" rx="2" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
-                <text x="124" y="26" font-family="monospace" font-size="14" font-weight="bold" fill="white">2,847</text>
-                <text x="124" y="38" font-family="monospace" font-size="4.5" fill="rgba(255,255,255,0.4)" letter-spacing="0.3">PARCELS REGISTERED</text>
-                <rect x="206" y="10" width="80" height="42" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
-                <text x="212" y="26" font-family="monospace" font-size="14" font-weight="bold" fill="rgba(255,255,255,0.7)">614</text>
-                <text x="212" y="38" font-family="monospace" font-size="4.5" fill="rgba(255,255,255,0.3)">CLIENTS</text>
-                <rect x="118" y="60" width="270" height="8" rx="1" fill="rgba(255,255,255,0.06)"/>
-                <text x="122" y="67" font-family="monospace" font-size="4.5" fill="rgba(255,255,255,0.4)">PARCEL ID    OWNER                AREA    STATUS</text>
-                <text x="122" y="80" font-family="monospace" font-size="4.5" fill="rgba(255,255,255,0.35)">NRB-001-A    James Mwangi         0.12    Registered</text>
-                <text x="122" y="92" font-family="monospace" font-size="4.5" fill="rgba(255,255,255,0.3)">NRB-002-B    Wanjiru Holdings     0.45    Pending</text>
-                <text x="122" y="104" font-family="monospace" font-size="4.5" fill="rgba(255,255,255,0.35)">NRB-003-C    Ochieng &amp; Sons       1.20    Registered</text>
-                <rect x="118" y="118" width="270" height="72" rx="2" fill="#0D1A28"/>
-                <path d="M118,155 Q175,145 232,152 Q290,160 388,148" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
-                <circle cx="175" cy="150" r="3" fill="white" opacity="0.7"/>
-                <circle cx="260" cy="153" r="3" fill="white" opacity="0.6"/>
-                <circle cx="340" cy="147" r="3" fill="white" opacity="0.5"/>
-            </svg>
+            <img src="images/lims-card.jpg" alt="LIMS parcel map with lease-status layers" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Land Information Management System (LIMS)</h3>
                 <p>Full-stack land records platform for Ramani Geosystems — parcel registration, ownership records, title deeds, and spatial queries for county and surveying operations.</p>
@@ -836,6 +811,7 @@
 <div id="modal-lims" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal-lims')">&times;</span>
+        <img src="images/lims.jpg" alt="LIMS parcel map with lease-status layers" class="modal-image" loading="lazy">
         <h3>Land Information Management System (LIMS)</h3>
         <p><strong>Client:</strong> Ramani Geosystems &nbsp;·&nbsp; <strong>Status:</strong> Live</p><br>
         <p>Full-stack land records management platform handling parcel registration, ownership records, title deed management, and spatial queries. Integrates an interactive map with structured database workflows for county land offices and surveying operations.</p>
