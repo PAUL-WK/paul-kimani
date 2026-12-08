@@ -586,7 +586,7 @@
     <div class="project-grid">
         <!-- Drought Monitoring -->
         <div class="project-card" onclick="openModal('modal1')">
-            <img src="images/drought-monitoring.jpg" alt="Drought Monitoring System screenshot" class="project-image" loading="lazy">
+            <img src="images/drought-monitoring-card.jpg" alt="Drought Monitoring System screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Drought Monitoring System</h3>
                 <p>A system that couples Google Earth Engine and machine learning to integrate multiple drought factors into a combined drought index for drought monitoring.</p>
@@ -596,26 +596,7 @@
 
         <!-- Range Watch -->
         <div class="project-card" onclick="openModal('modal-range')">
-            <svg class="project-thumb" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="200" fill="#071209"/>
-                <defs>
-                    <linearGradient id="ndvi" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#7C3A00"/>
-                        <stop offset="25%" stop-color="#D4A017"/>
-                        <stop offset="55%" stop-color="#4CAF50"/>
-                        <stop offset="100%" stop-color="#1B5E20"/>
-                    </linearGradient>
-                </defs>
-                <rect x="0" y="55" width="400" height="110" fill="url(#ndvi)" opacity="0.3"/>
-                <path d="M10,185 Q100,160 200,138 Q300,116 390,90" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none" stroke-dasharray="5,4"/>
-                <circle cx="125" cy="152" r="6" fill="#38BDF8" opacity="0.85"/>
-                <circle cx="125" cy="152" r="14" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.3"/>
-                <circle cx="262" cy="125" r="6" fill="#38BDF8" opacity="0.8"/>
-                <circle cx="262" cy="125" r="14" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.25"/>
-                <circle cx="192" cy="158" r="8" fill="#FFD700" opacity="0.5"/>
-                <circle cx="192" cy="158" r="18" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.22"/>
-                <text x="10" y="20" font-family="monospace" font-size="6" fill="rgba(100,200,100,0.6)" letter-spacing="0.4">RANGE WATCH · PASTORAL NDVI · N. KENYA</text>
-            </svg>
+            <img src="images/range-watch-card.jpg" alt="Range Watch — elephant GPS tracks, sampled fixes and NDVI ramp near Ol Jogi, Laikipia" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Range Watch</h3>
                 <p>Pastoral rangeland monitor tracking NDVI vegetation condition, pasture availability, and watering-point proximity across northern Kenya's communal rangelands.</p>
@@ -625,7 +606,7 @@
 
         <!-- Index Calculator -->
         <div class="project-card" onclick="openModal('modal2')">
-            <img src="images/index-calculator.jpg" alt="Index Calculator screenshot" class="project-image" loading="lazy">
+            <img src="images/index-calculator-card.jpg" alt="Index Calculator screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Index Calculator</h3>
                 <p>This Earth Engine app computes vegetation and land indices from Sentinel-2 imagery based on user-selected parameters and area of interest, with dynamic map layers and interactive charts.</p>
@@ -635,7 +616,7 @@
 
         <!-- Vegetation Indices -->
         <div class="project-card" onclick="openModal('modal3')">
-            <img src="images/vegetation-indices.jpg" alt="Vegetation & Environmental Indices app screenshot" class="project-image" loading="lazy">
+            <img src="images/vegetation-indices-card.jpg" alt="Vegetation & Environmental Indices app screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Vegetation &amp; Environmental Indices Application</h3>
                 <p>Application integrating vegetation, climatic, soil, and water indices to monitor environmental conditions using remote sensing.</p>
@@ -645,7 +626,7 @@
 
         <!-- Evapotranspiration -->
         <div class="project-card" onclick="openModal('modal4')">
-            <img src="images/evapotranspiration-tool.jpg" alt="Evapotranspiration Trend Analysis Tool screenshot" class="project-image" loading="lazy">
+            <img src="images/evapotranspiration-tool-card.jpg" alt="Evapotranspiration Trend Analysis Tool screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Evapotranspiration Trend Analysis Tool</h3>
                 <p>An interactive Google Earth Engine tool for monitoring global trends in evapotranspiration, precipitation, and productivity. Supports assessing water use sustainability in croplands.</p>
@@ -655,7 +636,7 @@
 
         <!-- Flood Monitor -->
         <div class="project-card" onclick="openModal('modal5')">
-            <img src="images/flood-monitoring.jpg" alt="Flood Monitoring Tool screenshot" class="project-image" loading="lazy">
+            <img src="images/flood-monitoring-card.jpg" alt="Flood Monitoring Tool screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Flood Monitoring Tool</h3>
                 <p>Uses Google Earth Engine to analyze Sentinel-1 radar data before and after a user-defined flood date. Detects flooded areas within a drawn AOI and visualizes precipitation trends.</p>
@@ -665,7 +646,7 @@
 
         <!-- Glacier Monitor -->
         <div class="project-card" onclick="openModal('modal6')">
-            <img src="images/glacier-monitor.jpg" alt="Glacier Monitor screenshot" class="project-image" loading="lazy">
+            <img src="images/glacier-monitor-card.jpg" alt="Glacier Monitor screenshot" class="project-image" loading="lazy">
             <div class="project-content">
                 <h3>Glacier Monitor</h3>
                 <p>Web app showing glacier retreat over time using satellite images. Compares past and recent imagery with NDGI and creates time-lapse GIFs to highlight changes.</p>
@@ -797,6 +778,7 @@
 <div id="modal-range" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal('modal-range')">&times;</span>
+        <img src="images/range-watch.jpg" alt="Range Watch — elephant GPS tracks, sampled fixes and NDVI ramp near Ol Jogi, Laikipia" class="modal-image" loading="lazy">
         <h3>Range Watch — Pastoral Rangeland Monitor</h3>
         <p><strong>Platform:</strong> Google Earth Engine &nbsp;·&nbsp; <strong>Status:</strong> Ongoing</p><br>
         <p>Rangeland monitoring platform for northern Kenya's pastoral landscapes, tracking NDVI vegetation condition, pasture availability, and watering-point proximity across communal rangelands. Supports community conservancy management and pastoralist decision-making during seasonal transitions and drought stress periods.</p>
