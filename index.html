@@ -214,13 +214,6 @@
     .project-grid + .project-group-title { margin-top: 60px; }
 
     .project-group-note { color: #aaa; margin: -12px 0 24px; }
-    details.project-group { margin-top: 60px; }
-    details.project-group > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; }
-    details.project-group > summary::-webkit-details-marker { display: none; }
-    details.project-group > summary::after { content: "\25BE  Show all"; margin-left: auto; font-size: 0.95rem; color: #aaa; }
-    details.project-group[open] > summary::after { content: "\25B4  Hide"; }
-    details.project-group > summary:hover::after { color: #fff; }
-    .group-count { font-size: 1rem; color: #888; font-weight: normal; }
 
     .modal-image {
         width: 100%;
@@ -610,8 +603,7 @@
         </div>
     </div>
 
-    <details class="project-group">
-    <summary class="project-group-title">Other Projects <span class="group-count">(5 Google Earth Engine apps)</span></summary>
+    <h3 class="project-group-title">Other Projects</h3>
     <div class="project-grid">
 
 
@@ -667,7 +659,6 @@
 
     
     </div>
-    </details>
 
 </section>
 
